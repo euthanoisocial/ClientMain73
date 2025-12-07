@@ -1,0 +1,24 @@
+#pragma once
+
+#define MAX_MAIN_VIEWPORT 400
+#define RGBTOGLFLOAT(x) ((float)x/255.0f)
+
+struct NEW_HEALTH_BAR
+{
+	WORD index;
+	BYTE type;
+	BYTE rate;
+	BYTE rate2;
+	short Level;
+	float Life;
+	WORD MonsID;
+	//tue add
+	BYTE bHasManyFlag;
+	//----------
+};
+
+void ClearNewHealthBar();
+void InsertNewHealthBar(WORD index,BYTE type,BYTE rate,BYTE rate2,short Level, float Life, WORD MonsID);
+NEW_HEALTH_BAR* GetNewHealthBar(WORD index,BYTE type);
+void DrawNewHealthBar();
+bool PlayerHasManyFlag(WORD index);
